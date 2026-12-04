@@ -1,14 +1,18 @@
 [README.md](https://github.com/user-attachments/files/35867576/README.md)
 # HDD-RESCUE
+
 HDD recovery tools for common users
-# HDD Rescue
+
 
 Outil de **diagnostic et de sauvetage de disques** (internes et USB) pour Windows et Linux.
 
 SMART, carte de surface, réparation de secteurs, MBR/GPT, clonage, export image `.img`, effacement bas niveau, récupération de fichiers, benchmark, détection HPA/DCO. Interface **FR / EN / ES / DE**.
 
 **Auteur :** [CyberCityProject](https://github.com/CyberCityProject) · [CyberCity](https://www.cybercity.icu)  
+**Site / achat :** [MB Software](https://github.com/CyberCityProject) *(catalogue local : dossier `mbsoftware` — à publier sur ton Ubuntu)*  
 **Journal de bord :** [JOURNAL.md](JOURNAL.md) · [JOURNAL.html](JOURNAL.html)
+
+> **Logiciel propriétaire.** Ce dépôt GitHub est une **vitrine** (documentation). Le code source n’est pas destiné à une redistribution libre. Achat et activation de licence via le site MB Software / serveur de licences.
 
 ---
 
@@ -53,46 +57,13 @@ Quand un disque montre des secteurs en attente, des zones lentes ou un SMART dou
 
 ---
 
-## Prérequis
+## Installation
 
-- **Windows 10+** ou **Linux**
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (ou Visual Studio 2022+)
-- Droits **administrateur** (Windows) / **root** (Linux) pour l’I/O physique
-- Linux : `sudo apt install smartmontools`  
-  Windows : `smartctl` est embarqué dans `tools/smartmontools` et copié au build
+Télécharge l’**exécutable** depuis le site **MB Software** (tous les composants sont inclus — rien à installer à part).
 
----
-
-## Build & lancement
-
-### Visual Studio
-
-1. Ouvre `HddRescue.sln`
-2. Projet de démarrage : **HddRescue.App** (exécutable `HddRescue`)
-3. F5
-4. Si besoin : **Relancer en administrateur**
-
-### Ligne de commande
-
-```bash
-dotnet build HddRescue.sln -c Release
-dotnet run --project src/HddRescue.App -c Release
-```
-
-Linux :
-
-```bash
-sudo apt install smartmontools
-sudo dotnet run --project src/HddRescue.App -c Release
-```
-
-Un volume monté est refusé pour l’écriture : démonte-le d’abord.
-
-### Tests
-
-```bash
-dotnet test HddRescue.sln -c Release
-```
+- Windows / Linux
+- Lance en **administrateur** (Windows) ou **root** (Linux) pour l’accès disque
+- Un volume monté est refusé pour l’écriture : démonte-le d’abord
 
 ---
 
@@ -112,14 +83,6 @@ Créés sous `Documents/HDD Rescue/` :
 
 ---
 
-## Stack
-
-- Avalonia 11 · .NET 8 · CommunityToolkit.Mvvm
-- Windows + Linux
-- Structure : `src/HddRescue.Core` (métiers) · `src/HddRescue.App` (UI)
-
----
-
 ## Limites
 
 - Bootable MBR : pas de retarget BCD / `bcdboot` automatique
@@ -133,15 +96,18 @@ Créés sous `Documents/HDD Rescue/` :
 ## Crédits
 
 - [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo) — MIT (inspiration CDB USB / SMART)
-- [smartmontools](https://www.smartmontools.org/) — embarqué sous Windows
-- Avalonia, .NET
+- [smartmontools](https://www.smartmontools.org/)
 
 ---
 
 ## Licence
 
-À définir lors de la publication du dépôt (MIT, autre licence open source, ou tous droits réservés).  
-En attendant : © CyberCity / [CyberCityProject](https://github.com/CyberCityProject) — usage personnel et évaluation ; redistribution selon la licence que tu choisiras.
+**Logiciel propriétaire.** © CyberCity / [CyberCityProject](https://github.com/CyberCityProject) — tous droits réservés.
+
+- Pas de licence open source.
+- Pas de redistribution, ingénierie inverse ou usage commercial hors contrat.
+- Achat et activation : site **MB Software** + serveur de licences.
+- Ce dépôt GitHub = vitrine / documentation uniquement.
 
 ---
 
@@ -152,7 +118,10 @@ Disk **diagnostics and rescue** tool (internal and USB drives) for Windows and L
 SMART, surface map, sector repair, MBR/GPT, cloning, `.img` export, low-level wipe, file recovery, benchmark, HPA/DCO detection. UI in **FR / EN / ES / DE**.
 
 **Author:** [CyberCityProject](https://github.com/CyberCityProject) · [CyberCity](https://www.cybercity.icu)  
+**Store / purchase:** **MB Software** (license server + catalog; deploy on your Ubuntu host)  
 **Development log:** [JOURNAL.md](JOURNAL.md) · [JOURNAL.html](JOURNAL.html)
+
+> **Proprietary software.** This GitHub repository is a **showcase** (docs). Source is not free to redistribute. Purchase and license activation go through MB Software.
 
 ---
 
@@ -197,46 +166,13 @@ When a drive shows pending sectors, slow zones, or worrying SMART values: read h
 
 ---
 
-## Requirements
+## Installation
 
-- **Windows 10+** or **Linux**
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (or Visual Studio 2022+)
-- **Administrator** (Windows) / **root** (Linux) for physical I/O
-- Linux: `sudo apt install smartmontools`  
-  Windows: `smartctl` is bundled in `tools/smartmontools` and copied at build time
+Download the **executable** from the **MB Software** site (all components are bundled — nothing else to install).
 
----
-
-## Build & run
-
-### Visual Studio
-
-1. Open `HddRescue.sln`
-2. Startup project: **HddRescue.App** (executable `HddRescue`)
-3. F5
-4. If needed: **Relaunch as administrator**
-
-### Command line
-
-```bash
-dotnet build HddRescue.sln -c Release
-dotnet run --project src/HddRescue.App -c Release
-```
-
-Linux:
-
-```bash
-sudo apt install smartmontools
-sudo dotnet run --project src/HddRescue.App -c Release
-```
-
-A mounted volume is refused for writing: unmount it first.
-
-### Tests
-
-```bash
-dotnet test HddRescue.sln -c Release
-```
+- Windows / Linux
+- Run as **administrator** (Windows) or **root** (Linux) for disk access
+- A mounted volume is refused for writing: unmount it first
 
 ---
 
@@ -256,14 +192,6 @@ Created under `Documents/HDD Rescue/`:
 
 ---
 
-## Stack
-
-- Avalonia 11 · .NET 8 · CommunityToolkit.Mvvm
-- Windows + Linux
-- Layout: `src/HddRescue.Core` (domain) · `src/HddRescue.App` (UI)
-
----
-
 ## Limits
 
 - Bootable MBR: no automatic BCD / `bcdboot` retarget
@@ -277,12 +205,15 @@ Created under `Documents/HDD Rescue/`:
 ## Credits
 
 - [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo) — MIT (USB / SMART CDB inspiration)
-- [smartmontools](https://www.smartmontools.org/) — bundled on Windows
-- Avalonia, .NET
+- [smartmontools](https://www.smartmontools.org/)
 
 ---
 
 ## License
 
-To be set when the repository is published (MIT, another open-source license, or all rights reserved).  
-Until then: © CyberCity / [CyberCityProject](https://github.com/CyberCityProject) — personal use and evaluation; redistribution follows the license you choose.
+**Proprietary software.** © CyberCity / [CyberCityProject](https://github.com/CyberCityProject) — all rights reserved.
+
+- No open-source license is granted.
+- No redistribution, reverse engineering, or commercial use outside a contract.
+- Purchase and activation: **MB Software** site + license server.
+- This GitHub repo is a showcase / documentation only.
